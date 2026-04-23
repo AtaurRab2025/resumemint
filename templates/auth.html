@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="page-shell auth-shell">
+    <section class="hero-card">
+        <div class="eyebrow">Private AI Resume Intelligence</div>
+        <h1>Build a premium resume that wins trust before it wins clicks.</h1>
+        <p class="hero-copy">
+            ResumeMint AI reformats resumes into ATS-safe versions, writes job-matched professional summaries,
+            and generates tailored cover letters without saving any candidate resume data.
+        </p>
+        <div class="privacy-banner">
+            <span class="privacy-dot"></span>
+            Candidate resumes are processed temporarily and are never stored on the server.
+        </div>
+        <div class="feature-grid">
+            <article>
+                <h3>ATS Resume Formatter</h3>
+                <p>Upload PDF, Word, or image resumes and download a polished ATS-ready version in PDF or Word.</p>
+            </article>
+            <article>
+                <h3>Professional Summary Writer</h3>
+                <p>Upload a resume and job description to get six sharp bullets showing why the candidate fits.</p>
+            </article>
+            <article>
+                <h3>Tailored Cover Letters</h3>
+                <p>Generate persuasive, job-specific cover letters aligned with the candidate’s real background.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="auth-card">
+        <div class="tabs">
+            <button class="tab-button active" data-tab-target="login-form">Login</button>
+            <button class="tab-button" data-tab-target="signup-form">Create Account</button>
+        </div>
+
+        <form id="login-form" class="auth-form active" method="post">
+            <input type="hidden" name="action" value="login">
+            <h2>Welcome back</h2>
+            <p>Sign in to access your premium AI resume workspace.</p>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </label>
+            <button type="submit" class="primary-button">Login</button>
+        </form>
+
+        <form id="signup-form" class="auth-form" method="post">
+            <input type="hidden" name="action" value="signup">
+            <h2>Create your account</h2>
+            <p>Start with secure access and privacy-first candidate document processing.</p>
+            <label>
+                <span>Full name</span>
+                <input type="text" name="name" placeholder="Your name" required>
+            </label>
+            <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" required>
+            </label>
+            <label>
+                <span>Password</span>
+                <input type="password" name="password" placeholder="Create a strong password" required>
+            </label>
+            <button type="submit" class="primary-button">Create Account</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

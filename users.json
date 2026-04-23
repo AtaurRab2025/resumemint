@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "name": "Ataur",
+    "email": "tester-211904@example.com",
+    "password_hash": "scrypt:32768:8:1$KXTLeKkqB55egVeR$4f81e0c7e7b062d1a9c4f9285a75aa0419d179317d0c65b24e2d4b1d4ad8d81a825e590024b11c5640b903a1b285edcd95d8e39454e5b435b346bba377527114",
+    "created_at": "2026-04-12T01:19:05.004695+00:00"
+  },
+  {
+    "id": 2,
+    "name": "Ataur Rab",
+    "email": "arab@prismagicinc.com",
+    "password_hash": "scrypt:32768:8:1$69obQl0D6Mki3Jci$6cff4522b794fe4637a818c13abd8548fe87850337010a9df9bb8a8d558a136c7f151d0a9a31e6e955e80a618311bafdf0547c51d425dcdd13e395e9138c925f",
+    "created_at": "2026-04-13T22:21:34.795145+00:00"
+  }
+]

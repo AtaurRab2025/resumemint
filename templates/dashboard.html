@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="page-shell dashboard-shell">
+    <header class="dashboard-header">
+        <div>
+            <div class="eyebrow">Premium Workspace</div>
+            <h1>Hi {{ user_name }}</h1>
+            <p>Your privacy-first AI toolkit for ATS resumes, role-fit summaries, and tailored cover letters.</p>
+        </div>
+        <form method="post" action="{{ url_for('logout') }}">
+            <button type="submit" class="ghost-button">Logout</button>
+        </form>
+    </header>
+
+    <section class="trust-strip">
+        <div>
+            <strong>Privacy promise:</strong> resumes and job descriptions are processed only for the current request and are not saved.
+        </div>
+        <div>
+            <strong>Your trust our Success:</strong> “We never save candidate resume data.”
+        </div>
+    </section>
+
+    <section class="feature-switcher">
+        <button class="feature-tab active" type="button" data-feature-target="feature-format">Format Resume</button>
+        <button class="feature-tab" type="button" data-feature-target="feature-summary">Professional Summary</button>
+        <button class="feature-tab" type="button" data-feature-target="feature-cover-letter">Cover Letter</button>
+        <button class="feature-tab" type="button" data-feature-target="feature-trim">Trim Resume</button>
+        <button class="feature-tab" type="button" data-feature-target="feature-converter">Converter</button>
+        <button class="feature-tab" type="button" data-feature-target="feature-job-posting">Job Posting</button>
+    </section>
+
+    <section class="feature-panels">
+        <article id="feature-format" class="tool-card feature-panel active">
+            <div class="tool-label">Feature 1</div>
+            <h2>Format resume into ATS standard</h2>
+            <p>Upload any raw resume and the tool will format it into the fixed ATS resume format.</p>
+            <form class="tool-form" method="post" action="{{ url_for('ats_resume') }}" enctype="multipart/form-data">
+                <label>
+                    <span>Upload raw resume</span>
+                    <input type="file" name="resume" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required>
+                </label>
+                <label>
+                    <span>Download format</span>
+                    <select name="download_format">
+                        <option value="docx">Word (.docx) Recommended</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-button">Format Into ATS Standard</button>
+            </form>
+        </article>
+
+        <article id="feature-summary" class="tool-card feature-panel">
+            <div class="tool-label">Feature 2</div>
+            <h2>Tailor professional summary</h2>
+            <p>Upload the resume and job description. The tool will read both and write a professional summary based on the job requirements and matching experience found in the resume.</p>
+            <form class="tool-form" method="post" action="{{ url_for('professional_summary') }}" enctype="multipart/form-data">
+                <label>
+                    <span>Upload resume</span>
+                    <input type="file" name="resume" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required>
+                </label>
+                <label>
+                    <span>Upload job description</span>
+                    <input type="file" name="job_description" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required>
+                </label>
+                <label>
+                    <span>Download format</span>
+                    <select name="download_format">
+                        <option value="docx">Word (.docx)</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-button">Generate Summary</button>
+            </form>
+        </article>
+
+        <article id="feature-cover-letter" class="tool-card feature-panel">
+            <div class="tool-label">Feature 3</div>
+            <h2>Write a tailored cover letter</h2>
+            <p>Upload the resume and job description. The tool will review both and write a tailored cover letter showing why the candidate is a strong match for the role.</p>
+            <form class="tool-form" method="post" action="{{ url_for('cover_letter') }}" enctype="multipart/form-data">
+                <label>
+                    <span>Upload resume</span>
+                    <input type="file" name="resume" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required>
+                </label>
+                <label>
+                    <span>Upload job description</span>
+                    <input type="file" name="job_description" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required>
+                </label>
+                <label>
+                    <span>Download format</span>
+                    <select name="download_format">
+                        <option value="docx">Word (.docx)</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-button">Generate Cover Letter</button>
+            </form>
+        </article>
+
+        <article id="feature-trim" class="tool-card feature-panel">
+            <div class="tool-label">Feature 4</div>
+            <h2>Trim your resume to 4 pages</h2>
+            <p>Upload a ATS formatted resume only. The tool will keep the most recent experience as it is, and if the resume goes beyond 4 pages it will remove responsibilities from older roles while keeping company, location, duration, and job title.</p>
+            <form class="tool-form" method="post" action="{{ url_for('trim_resume') }}" enctype="multipart/form-data">
+                <label>
+                    <span>Upload formatted resume</span>
+                    <input type="file" name="resume" accept=".pdf,.doc,.docx" required>
+                </label>
+                <label>
+                    <span>Download format</span>
+                    <select name="download_format">
+                        <option value="docx">Word (.docx)</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-button">Trim Resume</button>
+            </form>
+        </article>
+
+        <article id="feature-converter" class="tool-card feature-panel">
+            <div class="tool-label">Feature 5</div>
+            <h2>PDF to Word and Word to PDF</h2>
+            <p>Upload a PDF or Word file and choose whether you want to convert it into Word or PDF.</p>
+            <form class="tool-form" method="post" action="{{ url_for('converter') }}" enctype="multipart/form-data">
+                <label>
+                    <span>Upload file</span>
+                    <input type="file" name="source_file" accept=".pdf,.doc,.docx" required>
+                </label>
+                <label>
+                    <span>Convert to</span>
+                    <select name="target_format">
+                        <option value="docx">Word (.docx)</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-button">Convert File</button>
+            </form>
+        </article>
+
+        <article id="feature-job-posting" class="tool-card feature-panel">
+            <div class="tool-label">Feature 6</div>
+            <h2>Create LinkedIn job post</h2>
+            <p>Upload a job description and the tool will turn it into a LinkedIn-ready hiring post while removing client name and pay rate information.</p>
+            <form class="tool-form" method="post" action="{{ url_for('job_posting') }}" enctype="multipart/form-data">
+                <label>
+                    <span>Upload job description</span>
+                    <input type="file" name="job_description" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp" required>
+                </label>
+                <label>
+                    <span>Download format</span>
+                    <select name="download_format">
+                        <option value="docx">Word (.docx)</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </label>
+                <button type="submit" class="primary-button">Generate Job Post</button>
+            </form>
+        </article>
+    </section>
+</main>
+{% endblock %}
